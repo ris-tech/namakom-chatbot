@@ -28,3 +28,5 @@ eine serbisch-lateinische Oberfläche (Backend auf Deutsch).
 
 = 1.0.0 =
 * Erste Version: Fragen/Antworten, Ähnlichkeitsfaktor, Einstellungen, Test-Tool.
+
+Test
