@@ -1,0 +1,310 @@
+/* Namakom Chatbot — chat window inside a shadow root.
+   The accent color and its text color are provided via the CSS custom
+   properties --nkcb-color and --nkcb-text on the host element. */
+
+:host {
+	--nkcb-color: #15212c;
+	--nkcb-text: #ffffff;
+	all: initial;
+}
+
+.nkcb {
+	box-sizing: border-box;
+	color: #1a1a1a;
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+	font-size: 14px;
+	line-height: 1.4;
+	-webkit-font-smoothing: antialiased;
+	text-align: left;
+}
+
+.nkcb *,
+.nkcb *::before,
+.nkcb *::after {
+	box-sizing: border-box;
+}
+
+/* The hidden attribute must always win over display:flex/... below,
+   otherwise the panel can stay visible (notably in Firefox). */
+.nkcb [hidden] {
+	display: none !important;
+}
+
+/* Zero-specificity reset: specific buttons (.nkcb-launcher, .nkcb-send, .nkcb-chip)
+   keep their own background/color, which would otherwise be overridden here. */
+.nkcb :where( button ) {
+	font-family: inherit;
+	cursor: pointer;
+	border: 0;
+	padding: 0;
+	background: none;
+	color: inherit;
+}
+
+.nkcb button:focus-visible,
+.nkcb input:focus-visible {
+	outline: 2px solid currentColor;
+	outline-offset: 2px;
+}
+
+/* Launcher */
+.nkcb-launcher {
+	position: fixed;
+	right: 20px;
+	bottom: 20px;
+	z-index: 2147483000;
+	width: 60px;
+	height: 60px;
+	border-radius: 50%;
+	background: var(--nkcb-color);
+	color: var(--nkcb-text);
+	box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	transition: transform 0.12s ease;
+}
+
+.nkcb-launcher:hover {
+	transform: scale(1.06);
+}
+
+.nkcb-launcher:active {
+	transform: scale(0.98);
+}
+
+.nkcb-launcher-icon,
+.nkcb-launcher-close {
+	display: flex;
+}
+
+/* Panel */
+.nkcb-panel {
+	position: fixed;
+	right: 20px;
+	bottom: 92px;
+	z-index: 2147483000;
+	width: 360px;
+	max-width: calc(100vw - 24px);
+	height: min(540px, calc(100vh - 110px));
+	min-height: 320px;
+	display: flex;
+	flex-direction: column;
+	overflow: hidden;
+	background: #ffffff;
+	border: 1px solid rgba(0, 0, 0, 0.08);
+	border-radius: 16px;
+	box-shadow: 0 18px 50px rgba(0, 0, 0, 0.24);
+}
+
+.nkcb-head {
+	flex: 0 0 auto;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	padding: 14px 16px;
+	background: var(--nkcb-color);
+	color: var(--nkcb-text);
+}
+
+.nkcb-title {
+	font-size: 15px;
+	font-weight: 600;
+}
+
+.nkcb-close {
+	display: flex;
+	opacity: 0.85;
+}
+
+.nkcb-close:hover {
+	opacity: 1;
+}
+
+.nkcb-log {
+	flex: 1 1 auto;
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	padding: 16px 14px;
+	overflow-y: auto;
+	background: #f3f5f7;
+}
+
+.nkcb-msg {
+	display: flex;
+	flex-direction: column;
+}
+
+.nkcb-bot {
+	align-items: flex-start;
+}
+
+.nkcb-user {
+	align-items: flex-end;
+}
+
+.nkcb-bubble {
+	max-width: 82%;
+	padding: 9px 13px;
+	border-radius: 14px;
+	word-wrap: break-word;
+	overflow-wrap: break-word;
+}
+
+.nkcb-bot .nkcb-bubble {
+	background: #ffffff;
+	border: 1px solid #e6e8eb;
+	border-bottom-left-radius: 5px;
+	color: #1a1a1a;
+}
+
+.nkcb-user .nkcb-bubble {
+	background: var(--nkcb-color);
+	color: var(--nkcb-text);
+	border-bottom-right-radius: 5px;
+}
+
+.nkcb-bubble p {
+	margin: 0 0 8px;
+}
+
+.nkcb-bubble p:last-child {
+	margin-bottom: 0;
+}
+
+.nkcb-bubble a {
+	color: var(--nkcb-color);
+	text-decoration: underline;
+}
+
+.nkcb-user .nkcb-bubble a {
+	color: var(--nkcb-text);
+}
+
+/* Suggested questions */
+.nkcb-suggest {
+	margin-top: 10px;
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 6px;
+}
+
+.nkcb-suggest-label {
+	font-size: 12px;
+	opacity: 0.75;
+}
+
+.nkcb-chip {
+	text-align: left;
+	display: inline-block;
+	max-width: 100%;
+	padding: 7px 12px;
+	border-radius: 999px;
+	background: var(--nkcb-color);
+	color: var(--nkcb-text);
+	font-size: 13px;
+	line-height: 1.35;
+	word-wrap: break-word;
+	overflow-wrap: break-word;
+	transition: opacity 0.12s ease;
+}
+
+.nkcb-chip:hover {
+	opacity: 0.88;
+}
+
+.nkcb-chip:focus-visible {
+	outline: 2px solid var(--nkcb-color);
+	outline-offset: 2px;
+}
+
+/* Typing indicator */
+.nkcb-typing .nkcb-bubble {
+	display: flex;
+	gap: 5px;
+	align-items: center;
+	padding: 13px 16px;
+}
+
+.nkcb-typing .nkcb-bubble span {
+	width: 7px;
+	height: 7px;
+	border-radius: 50%;
+	background: #b6bdc3;
+	animation: nkcb-blink 1.2s infinite ease-in-out;
+}
+
+.nkcb-typing .nkcb-bubble span:nth-child(2) {
+	animation-delay: 0.2s;
+}
+
+.nkcb-typing .nkcb-bubble span:nth-child(3) {
+	animation-delay: 0.4s;
+}
+
+@keyframes nkcb-blink {
+	0%, 60%, 100% { opacity: 0.3; transform: translateY(0); }
+	30% { opacity: 1; transform: translateY(-3px); }
+}
+
+/* Input */
+.nkcb-form {
+	flex: 0 0 auto;
+	display: flex;
+	gap: 8px;
+	padding: 10px 12px;
+	border-top: 1px solid #e6e8eb;
+	background: #ffffff;
+}
+
+.nkcb-input {
+	flex: 1 1 auto;
+	min-width: 0;
+	padding: 10px 12px;
+	border: 1px solid #d5dbe0;
+	border-radius: 999px;
+	font-size: 14px;
+	font-family: inherit;
+	color: #1a1a1a;
+	background: #ffffff;
+}
+
+.nkcb-input::placeholder {
+	color: #8a939b;
+}
+
+.nkcb-send {
+	flex: 0 0 auto;
+	width: 40px;
+	height: 40px;
+	border-radius: 50%;
+	background: var(--nkcb-color);
+	color: var(--nkcb-text);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+
+.nkcb-send:disabled {
+	opacity: 0.5;
+	cursor: default;
+}
+
+@media (max-width: 480px) {
+	.nkcb-launcher {
+		right: 12px;
+		bottom: 12px;
+	}
+
+	.nkcb-panel {
+		right: 12px;
+		left: 12px;
+		bottom: 80px;
+		width: auto;
+		max-width: none;
+		height: min(70vh, calc(100vh - 100px));
+	}
+}
