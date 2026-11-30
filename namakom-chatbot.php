@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       Namakom Chatbot
  * Description:       FAQ-Chatbot: Fragen und Antworten werden im Backend gepflegt, Kundenfragen über einen Ähnlichkeitsfaktor der passenden Antwort zugeordnet.
- * Version:           1.4.0
+ * Version:           1.4.1
  * Requires at least: 6.3
  * Requires PHP:      7.4
  * Text Domain:       namakom-chatbot
